@@ -7,45 +7,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Tiny Japan Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: light;
-  --bg: #ffffff; --card: #ffffff; --ink: #2b2620; --sub: #7a6f62; --line: #ebe6dd;
-  --accent: #c8623d; --chip: #f4f1ec; --code: #faf8f5;
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #24211e; --sub: #8b847b; --faint: #b9b3aa; --line: #ece8e2; --wash: #f7f5f1;
+  --accent: #a8532e; --ok: #3d7a55;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink);
-  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; }
-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 16px 10px; }
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.top a { color: var(--accent); font-size: 13px; text-decoration: none; white-space: nowrap; }
-h1 { font-size: 20px; margin: 0; }
-.toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.toc a { padding: 3px 10px; border-radius: 99px; background: var(--chip); color: var(--ink); text-decoration: none; font-size: 12px; }
-main { max-width: 900px; margin: 0 auto; padding: 8px 16px 60px; }
-.prompt { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-top: 16px; scroll-margin-top: 110px; }
-.prompt .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 14px 10px; }
-.prompt h2 { font-size: 16px; margin: 0 0 2px; }
-.prompt .desc { color: var(--sub); font-size: 12px; }
-.prompt .meta { color: var(--sub); font-size: 11px; margin-top: 4px; }
-.copy { flex: none; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 600;
-  padding: 8px 14px; cursor: pointer; }
-.copy.done { background: #3c8d5a; }
-pre { margin: 0; padding: 12px 14px; background: var(--code); border-top: 1px solid var(--line); border-radius: 0 0 12px 12px;
-  font: 12px/1.55 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow: auto; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.masthead { width: min(812px, calc(100% - 48px)); margin: 0 auto; padding: 36px 0 22px; display: flex; justify-content: space-between;
+  align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--ink); }
+.masthead h1 { font: 600 30px/1.1 var(--serif); letter-spacing: .02em; margin: 0; }
+.masthead h1 span { display: block; font: 500 12px/1 var(--sans); letter-spacing: .28em; color: var(--sub); margin-bottom: 10px; }
+.masthead a { font-size: 13px; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.masthead a:hover { border-color: var(--accent); }
+.toc { max-width: 860px; margin: 0 auto; padding: 14px 24px 0; display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.toc a { color: var(--sub); text-decoration: none; font-size: 13px; }
+.toc a:hover { color: var(--ink); }
+.toc a::before { content: counter(toc, decimal-leading-zero) "  "; counter-increment: toc; color: var(--faint); font-variant-numeric: tabular-nums; }
+.toc { counter-reset: toc; }
+main { max-width: 860px; margin: 0 auto; padding: 8px 24px 80px; }
+.prompt { padding: 30px 0 34px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.prompt .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.prompt h2 { font: 600 21px/1.35 var(--serif); margin: 0; letter-spacing: .03em; }
+.prompt .desc { color: #4a453f; font-size: 13px; margin-top: 8px; max-width: 560px; }
+.prompt .meta { color: var(--faint); font-size: 11px; margin-top: 6px; letter-spacing: .03em; }
+.copy { flex: none; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: #fff; font: inherit; font-size: 13px; padding: 9px 18px; cursor: pointer; transition: background .15s, border-color .15s; }
+.copy:hover { background: #000; }
+.copy.done { background: var(--ok); border-color: var(--ok); }
+.body { position: relative; margin-top: 18px; }
+pre { margin: 0; padding: 18px 20px; background: var(--wash); border-radius: 12px;
+  font: 12px/1.75 ui-monospace, Menlo, monospace; color: #3a3631; white-space: pre-wrap; word-break: break-word;
+  max-height: 320px; overflow: hidden; }
 .prompt.open pre { max-height: none; }
-.more { display: block; width: 100%; border: 0; border-top: 1px solid var(--line); background: none; color: var(--accent);
-  font: inherit; font-size: 12px; padding: 8px; cursor: pointer; border-radius: 0 0 12px 12px; }
+.body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; border-radius: 0 0 12px 12px;
+  background: linear-gradient(rgba(247,245,241,0), var(--wash)); pointer-events: none; }
+.prompt.open .body::after { display: none; }
+.more { margin-top: 10px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; padding: 4px 0; cursor: pointer; }
+@media (max-width: 640px) {
+  .masthead { width: calc(100% - 32px); padding: 24px 0 16px; } .masthead h1 { font-size: 24px; }
+  .toc, main { padding-left: 16px; padding-right: 16px; }
+  .prompt .head { flex-direction: column; gap: 14px; }
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="top"><h1>画像生成プロンプト</h1><a href="gallery.html">← 画像一覧</a></div>
-  <nav class="toc" id="toc"></nav>
+<header class="masthead">
+  <h1><span>TINY JAPAN</span>画像生成プロンプト</h1>
+  <a href="gallery.html">← 画像一覧</a>
 </header>
+<nav class="toc" id="toc"></nav>
 <main id="main"></main>
 <script>
 const PROMPTS = [{"title": "天気×時間帯の8枚（晴れ・曇り × 朝・昼・夕・夜）", "description": "元のジオラマ画像（複数可）から、1枚につき8枚のバリエーションを作る。背景は夜も純白。雲の参考画像は「雲参考」と明記して添付する。", "body": "Process ALL selected source diorama images and create a complete batch of weather-and-time variations.\n\nThis is a MULTI-SOURCE task. Generating only the first source’s variations does not complete the task.\n\nINPUT INVENTORY:\nTreat every selected image as a source diorama unless it is explicitly identified as “cloud reference” or “雲参考”.\n\nNever automatically exclude the last image.\n\nBefore generating, list ALL source attachments in attachment order. Record:\n- original filename;\n- location prefix;\n- a short visual description distinguishing the source;\n- an internal source ID.\n\nCount the source images as N.\nGenerate exactly N × 8 separate output images.\n\nDo not combine different source scenes.\n\nLOCATION PREFIX:\nDetermine each location prefix from:\n1. A location name explicitly associated with the image.\n2. The original source filename, removing its extension and any clearly identifiable timestamp or generation suffix.\n\nUse lowercase English location names separated by hyphens:\naomori\nhirosaki\ntowada-oirase\n\nDo not infer a location from visual appearance alone.\nIf a filename is generic, such as “image.png”, and no location name is provided, ask for that source’s location prefix before generating its outputs.\n\nIf multiple source images have the same location prefix, preserve a meaningful variant name from their filenames. Otherwise use:\nhirosaki-01\nhirosaki-02\n\nKeep this source-to-prefix mapping fixed throughout the batch.\nInternal source IDs must not appear in final filenames.\n\nCOMPLETE JOB LIST:\nBefore generation, enumerate all eight required filenames for EVERY source.\n\nTrack each output as pending, generated, verified or failed.\n\nProcess sources in attachment order. Complete each source’s eight variations, then automatically continue to the next source.\n\nFinishing the first source is an intermediate milestone, not a stopping point.\nContinue through the final source unless an actual service limit prevents continuation.\n\nOUTPUTS PER SOURCE:\n{location}-clear-morning.png\n{location}-clear-midday.png\n{location}-clear-evening.png\n{location}-clear-night.png\n{location}-cloudy-morning.png\n{location}-cloudy-midday.png\n{location}-cloudy-evening.png\n{location}-cloudy-night.png\n\nReplace {location} with the assigned location prefix.\nUse hyphens, not underscores.\nDo not add random suffixes, dates or “final”.\n\nDeliver separate square PNG images at consistent resolution.\nOne complete diorama per file.\nNo collage, contact sheet or comparison grid.\n\nFilenames are metadata only. Never render them inside the images.\n\nSOURCE IDENTITY — HIGHEST PRIORITY:\nGenerate EVERY variation by editing its assigned ORIGINAL source attachment.\n\nAlways select that original image as the edit target.\nDo not use another source, a previously generated variation or the cloud-reference image as the base.\n\nDo not recreate the location from its name or a written description.\n\nPreserve:\n- landmark identities and silhouettes;\n- building geometry, heights, positions and architectural details;\n- mountains, rocks and terrain;\n- roads, paths, bridges and railway tracks;\n- shoreline and water boundaries;\n- tree positions and original foliage season;\n- materials and miniature craftsmanship;\n- plate outline, thickness and corner curvature;\n- camera angle, orientation, image scale and framing.\n\nDo not add, remove, relocate or redesign permanent structures.\nDo not thicken the plate or add a supporting platform.\n\nOnly change lighting, clouds, appropriate artificial illumination, and the quantity, positions and activities of people and vehicles.\n\nKeep identical composition and framing across all eight variations of each source.\n\nPURE WHITE BACKGROUND — EVERY OUTPUT:\nUse an opaque, seamless, flat pure white background:\nRGB 255,255,255 / #FFFFFF.\n\nThis applies to morning, midday, evening and NIGHT.\n\nThe surrounding canvas is not the sky.\nApply time-of-day illumination only to the miniature and clouds.\n\nDo not darken or tint the background to communicate night.\nDo not apply global color grading that changes the white canvas.\n\nNo black, navy, grey or blue background.\nNo sunset gradient, vignette, halo or spotlight.\nNo paper texture, fabric, grain, noise, mottling or decorative pattern.\nNo checkerboard or simulated transparency.\nNo horizon, room, textured tabletop or surrounding scenery.\n\nAllow only a small, soft neutral-grey contact shadow immediately beneath the plate.\nNo long shadows across the surrounding canvas.\n\nNo sun, moon, stars, weather icons, captions, clocks or interface graphics.\n\nCLEAR WEATHER:\nNo atmospheric clouds, fog, haze, rain or added snow.\n\nIf the source contains atmospheric clouds, remove those effects while preserving the permanent scene beneath them.\n\nPreserve any seasonal snow already forming part of the source landscape.\n\nClear night means a night-lit miniature on the same pure white background.\n\nCLOUD REFERENCE:\nIf an attachment is explicitly marked as a cloud reference, use it ONLY for:\ncloud texture,\nbillowing structure,\ndensity,\nsoftness,\ntranslucency,\nand atmospheric interaction with objects.\n\nNever copy its buildings, mountains, gorge, waterfall, vegetation, plate or composition.\n\nCLOUDY WEATHER — SOFT CONNECTED CLOUD BANKS:\nCreate substantial, irregular, interconnected white volumetric cloud banks flowing through the front and middle of the miniature.\n\nCombine softly rounded milky-white billows with thinner translucent connecting wisps.\n\nUse:\ndense white cores;\nsoft pearl-grey internal shading;\nirregular billows at different scales;\ndelicate feathered vapor edges;\nand varying transparency.\n\nSome parts should hide fragments of scenery, while thinner areas reveal buildings, branches or rocks through the vapor.\n\nAvoid isolated identical cotton balls, smooth plastic blobs, flat cloud icons, coarse fibers, chimney smoke and a uniform fog filter.\n\nCLOUD PLACEMENT AND DEPTH:\nPlace prominent cloud banks around foreground-left, foreground-right and suitable middle areas.\n\nAdapt their distribution to the actual source scene rather than imposing identical cloud positions on every location.\n\nLet clouds pass in front of some existing objects and behind others.\n\nUrban scenes:\nWeave clouds between existing buildings and around lower-to-middle roof levels.\nAllow selective overlap with secondary facades and roofs.\nKeep the principal landmark, station entrances and main streets recognizable.\n\nNatural scenes:\nWrap clouds around existing wooded slopes, rock formations and tree canopies.\nKeep meaningful openings toward the main watercourse, waterfall and paths.\n\nCreate substantial cloud volume with clear gaps.\nDo not impose a fixed cloud count or rigid visibility percentage.\nDo not hide the entire model or obscure its identity.\n\nClouds must not cause permanent geometry to change.\nNever add mountains, rivers or buildings to make the scene resemble the cloud reference.\n\nCLOUD BOUNDARIES:\nKeep every solid element inside the original plate footprint.\n\nSoft peripheral cloud wisps may extend slightly beyond the plate silhouette where necessary for natural atmospheric edges.\n\nKeep this extension localized, within the image frame, and away from most of the surrounding canvas.\nDo not clip clouds sharply at the plate outline.\n\nKeep the front plate edge and enough corners visible to preserve its recognizable shape.\n\nCLOUD COLOR:\nUse milky white, pearl white and pale neutral-grey shading.\n\nMorning:\nWhite clouds with delicate warm highlights and cool pale undersides.\n\nMidday:\nClean white clouds with subtle neutral-grey shading.\n\nEvening:\nWhite bodies with restrained peach highlights and pale lavender-grey shading.\n\nNight:\nPale pearl-white clouds with subdued cool shading.\nDo not make them self-luminous.\n\nNo black, charcoal or threatening storm clouds.\nNo rain, lightning, wet streets or background fog.\n\nCloud shading belongs inside the cloud volumes.\nThe surrounding background remains pure white.\n\nTIME OF DAY AND ACTIVITY:\n\nMORNING:\nClear:\nGentle low-angle sunlight from the upper left, pale warm highlights and cool delicate shadows within the model.\n\nCloudy:\nSoft diffuse morning illumination with reduced contrast.\n\nMost exterior artificial lights are off.\n\nUrban activity:\nModerate commuters near existing stations, bus stops and crossings.\nA few deliveries.\nRelatively quiet tourist areas.\n\nNatural activity:\nA few early walkers and photographers on established routes.\nVery little traffic where roads exist.\n\nMIDDAY:\nClear:\nBright neutral daylight, crisp detail and shorter shadows.\n\nCloudy:\nBright diffuse daylight with soft shadows and dimensional white clouds.\n\nExterior streetlights are off.\nExisting indoor exhibition lighting may remain visible.\n\nUrban activity:\nMore visitors at landmarks, museums, shops and waterfronts.\nModerate road traffic and public transport.\n\nNatural activity:\nThe highest visitor presence on existing trails, bridges and viewpoints.\n\nEVENING:\nDepict late afternoon approaching dusk.\n\nClear:\nLow amber sunlight from the upper right, warm highlights and longer shadows across the miniature.\n\nCloudy:\nMuted ambient illumination with restrained warm highlights.\n\nTurn on selected shop windows, station lights and existing street lamps.\nKeep reflections localized to the miniature’s surfaces.\n\nUrban activity:\nShift people toward stations, restaurants, bus stops and shopping streets.\nIncrease return-home traffic relative to midday.\nReduce visitors in parks and quiet landmark areas.\n\nNatural activity:\nFewer visitors, mainly near established access points and trail exits.\n\nThe background remains pure white.\n\nNIGHT:\nCreate a clearly nocturnal model through subdued cool surface illumination and selective warm artificial lights.\n\nUse existing windows, station entrances and street lamps.\nAllow restrained landmark illumination where appropriate without adding new visible structures.\n\nShow headlights and tail lights on vehicles actually present.\n\nKeep roofs, trees, mountains, water and plate contours readable.\nAvoid black silhouettes, excessive blue tint and overexposed glowing windows.\n\nUrban activity:\nFewer people overall, small groups near illuminated streets and restaurants, and sparse traffic.\nUse a few taxis only where appropriate.\n\nNatural activity:\nAlmost no visitors on remote trails or dark viewpoints.\nUse gentle cool ambient illumination.\nDo not invent streetlights, glowing trees or fantasy lighting.\n\nThe background MUST remain pure white.\nDo not darken the canvas to create nighttime.\n\nPEOPLE AND VEHICLES:\nChange BOTH numbers and locations for every output.\n\nDo not repeat identical crowd groups, poses or traffic arrangements across the eight variations.\n\nCloudy outputs must also have independently arranged people and vehicles.\n\nUse plausible activity based on the actual source.\nKeep people consistently tiny and naturally posed.\n\nPedestrians stay on paths and sidewalks.\nVehicles stay on roads.\nTrains stay on existing tracks.\nBoats stay on appropriate water.\n\nVary the plausible positions of existing moving boats and trains.\nDo not invent infrastructure to support activity.\n\nCloudy weather may slightly reduce outdoor attendance but does not mean the scene is deserted or rainy.\n\nSEASON AND QUALITY:\nPreserve the source’s original season, foliage and material colors, allowing only natural lighting changes.\n\nMaintain tactile miniature craftsmanship, crisp architectural edges, dimensional openings and deep focus.\n\nCloud softness must not blur the underlying model.\nNo global blur, motion blur, gritty texture or excessive bloom.\n\nNo added readable lettering, captions, labels, watermarks or interface graphics.\n\nVERIFY EVERY OUTPUT:\nCompare each generated image directly with its assigned ORIGINAL source.\n\nCheck:\n1. Same landmark identity and silhouette.\n2. Same building arrangement.\n3. Same terrain and water layout.\n4. Same plate, camera and framing.\n5. Correct weather and time.\n6. Changed people and traffic arrangements.\n7. Pure white background, including at night.\n8. Correct location-based filename.\n\nFor cloudy versions, inspect the architecture and terrain visible through the clouds.\nClouds must not conceal a scene mismatch.\n\nReject and regenerate any output depicting the wrong scene.\nDo not fix a mismatch by renaming the file.\nDo not duplicate another image to fill a missing variation.\n\nBATCH COMPLETENESS:\nThe task is complete only when ALL N × 8 individual outputs are verified.\n\nCheck every source in the initial inventory, not only the first.\n\nIf ZIP delivery is supported, include all verified PNGs and a manifest listing:\noriginal source filename,\nlocation prefix,\noutput filename,\nweather,\ntime,\nand status.\n\nIf an actual service limit prevents completion:\nreport the completed count out of N × 8;\nlist the exact missing filenames;\nidentify the next pending output;\npreserve the original source-to-location mapping;\nand do not claim the batch is complete.\n\nWhen the user says “continue” or “続けて”, resume from the next pending output rather than restarting the first source.\n", "file": "tools/images/prompts/01-weather-time-variants.txt"}];
 const main = document.getElementById("main"), toc = document.getElementById("toc");
+const ICON = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>`;
 PROMPTS.forEach((p, i) => {
   const id = `p${i + 1}`;
   toc.insertAdjacentHTML("beforeend", `<a href="#${id}"></a>`);
@@ -53,7 +76,7 @@ PROMPTS.forEach((p, i) => {
   const el = document.createElement("section");
   el.className = "prompt"; el.id = id;
   el.innerHTML = `<div class="head"><div><h2></h2><div class="desc"></div><div class="meta"></div></div>
-    <button class="copy">コピー</button></div><pre></pre><button class="more">全文を表示</button>`;
+    <button class="copy">${ICON}<span>コピー</span></button></div><div class="body"><pre></pre></div><button class="more">全文を表示</button>`;
   el.querySelector("h2").textContent = p.title;
   el.querySelector(".desc").textContent = p.description;
   el.querySelector(".meta").textContent = `${p.body.length.toLocaleString()} 文字 ・ ${p.file}`;
@@ -65,8 +88,8 @@ PROMPTS.forEach((p, i) => {
       const t = document.createElement("textarea"); t.value = p.body; document.body.append(t); t.select();
       document.execCommand("copy"); t.remove();
     }
-    btn.textContent = "コピーしました"; btn.classList.add("done");
-    setTimeout(() => { btn.textContent = "コピー"; btn.classList.remove("done"); }, 1600);
+    btn.querySelector("span").textContent = "コピーしました"; btn.classList.add("done");
+    setTimeout(() => { btn.querySelector("span").textContent = "コピー"; btn.classList.remove("done"); }, 1600);
   };
   const more = el.querySelector(".more");
   more.onclick = () => { el.classList.toggle("open"); more.textContent = el.classList.contains("open") ? "たたむ" : "全文を表示"; };
