@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- tools/images/coverage.py が assets/dioramas/ui.html を作るときの元。
+     画像は assets/ui/<言語>/*.jpg（tools/appstore/ui-tour.sh で撮る）、見出しは tools/images/ui-captions.json。ui.html は手で直さない -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tiny Japan Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #24211e; --sub: #8b847b; --faint: #b9b3aa; --line: #ece8e2; --wash: #f7f5f1;
+  --accent: #a8532e;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.masthead { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 36px 0 22px; display: flex; justify-content: space-between;
+  align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--ink); }
+.masthead h1 { font: 600 30px/1.1 var(--serif); letter-spacing: .02em; margin: 0; }
+.masthead h1 span { display: block; font: 500 12px/1 var(--sans); letter-spacing: .28em; color: var(--sub); margin-bottom: 10px; }
+.links { display: flex; gap: 18px; flex-wrap: wrap; }
+.links a { font-size: 13px; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.links a:hover { border-color: var(--accent); }
+.toc { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 14px 0 0; display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.toc a { color: var(--sub); text-decoration: none; font-size: 13px; }
+.toc a:hover { color: var(--ink); }
+.toc a small { color: var(--faint); margin-left: 4px; }
+main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 8px 0 80px; }
+section { padding: 30px 0 10px; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+section h2 { font: 600 21px/1.35 var(--serif); margin: 0 0 4px; letter-spacing: .03em; }
+section .desc { color: var(--sub); font-size: 13px; margin: 0 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 26px 22px; }
+figure { margin: 0; }
+figure button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+figure img { display: block; width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: 22px;
+  border: 1px solid var(--line); background: var(--wash); }
+figcaption { margin-top: 10px; font-size: 13px; }
+figcaption small { display: block; color: var(--faint); font: 11px/1.4 ui-monospace, Menlo, monospace; margin-top: 2px; }
+dialog { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+dialog::backdrop { background: rgba(20, 18, 16, .82); }
+dialog img { display: block; max-height: 92vh; max-width: 92vw; border-radius: 28px; }
+dialog p { color: #fff; text-align: center; margin: 10px 0 0; font-size: 13px; }
+@media (max-width: 640px) {
+  .masthead, .toc, main { width: calc(100% - 32px); }
+  .masthead { padding: 24px 0 16px; } .masthead h1 { font-size: 24px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
+  figure img { border-radius: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <h1><span>TINY JAPAN</span>アプリの画面</h1>
+  <nav class="links"><a href="./">画像一覧 →</a><a href="prompts.html">画像生成プロンプト →</a></nav>
+</header>
+<nav class="toc" id="toc"></nav>
+<main id="main"></main>
+<dialog id="zoom"><img alt=""><p></p></dialog>
+<script>
+const DATA = {"sections": [{"title": "はじめての起動", "desc": "初回だけ出る案内（駅の看板をめくって進む）", "shots": [{"name": "01-onboarding-1", "title": "案内 1", "file": "ui/ja/01-onboarding-1.jpg"}, {"name": "01-onboarding-2", "title": "案内 2", "file": "ui/ja/01-onboarding-2.jpg"}, {"name": "01-onboarding-3", "title": "案内 3", "file": "ui/ja/01-onboarding-3.jpg"}, {"name": "01-onboarding-4", "title": "案内 4", "file": "ui/ja/01-onboarding-4.jpg"}, {"name": "01-onboarding-5", "title": "案内 5", "file": "ui/ja/01-onboarding-5.jpg"}]}, {"title": "My cities", "desc": "持っている街のカード。天気と時間帯がそのまま映る", "shots": [{"name": "10-mycities", "title": "一覧", "file": "ui/ja/10-mycities.jpg"}, {"name": "11-mycities-scroll", "title": "一覧（下のほう）", "file": "ui/ja/11-mycities-scroll.jpg"}]}, {"title": "街の詳細", "desc": "大きなジオラマ、ほかのデザイン、行った日の消印", "shots": [{"name": "20-detail", "title": "詳細", "file": "ui/ja/20-detail.jpg"}, {"name": "21-detail-scroll", "title": "詳細（デザイン）", "file": "ui/ja/21-detail-scroll.jpg"}]}, {"title": "地図", "desc": "持っている街を日本地図で見る", "shots": [{"name": "30-map", "title": "地図", "file": "ui/ja/30-map.jpg"}, {"name": "31-map-finder", "title": "場所を探す", "file": "ui/ja/31-map-finder.jpg"}, {"name": "32-map-place", "title": "街のカード", "file": "ui/ja/32-map-place.jpg"}]}, {"title": "切手帳", "desc": "行った場所の消印", "shots": [{"name": "40-stampbook", "title": "切手帳", "file": "ui/ja/40-stampbook.jpg"}]}, {"title": "カプセル", "desc": "1日1回の無料カプセルで新しい街を集める", "shots": [{"name": "50-capsule", "title": "カプセル", "file": "ui/ja/50-capsule.jpg"}, {"name": "51-pick-city", "title": "街を選ぶ", "file": "ui/ja/51-pick-city.jpg"}, {"name": "52-capsule-machine", "title": "ガチャマシン", "file": "ui/ja/52-capsule-machine.jpg"}, {"name": "53-capsule-ball", "title": "出てきたカプセル", "file": "ui/ja/53-capsule-ball.jpg"}, {"name": "54-capsule-result", "title": "新しい街", "file": "ui/ja/54-capsule-result.jpg"}, {"name": "55-capsule-premium", "title": "カプセル（プレミアム）", "file": "ui/ja/55-capsule-premium.jpg"}]}, {"title": "ウィジェット", "desc": "ホーム画面のウィジェットを作る", "shots": [{"name": "60-widgets", "title": "ウィジェット", "file": "ui/ja/60-widgets.jpg"}, {"name": "61-widgets-scroll", "title": "ウィジェット（下のほう）", "file": "ui/ja/61-widgets-scroll.jpg"}, {"name": "62-widgets-howto", "title": "置きかた", "file": "ui/ja/62-widgets-howto.jpg"}, {"name": "63-edit-widget", "title": "ウィジェットを作る", "file": "ui/ja/63-edit-widget.jpg"}, {"name": "64-edit-widget-scroll", "title": "ウィジェットを作る（下のほう）", "file": "ui/ja/64-edit-widget-scroll.jpg"}]}, {"title": "設定", "desc": "", "shots": [{"name": "70-settings", "title": "設定", "file": "ui/ja/70-settings.jpg"}, {"name": "71-settings-scroll", "title": "設定（下のほう）", "file": "ui/ja/71-settings-scroll.jpg"}]}, {"title": "プレミアム", "desc": "", "shots": [{"name": "80-paywall", "title": "プレミアムの案内", "file": "ui/ja/80-paywall.jpg"}, {"name": "81-paywall-scroll", "title": "プレミアムの案内（下のほう）", "file": "ui/ja/81-paywall-scroll.jpg"}, {"name": "82-premium-member", "title": "プレミアム会員", "file": "ui/ja/82-premium-member.jpg"}]}]};
+const toc = document.getElementById("toc"), main = document.getElementById("main"), zoom = document.getElementById("zoom");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+DATA.sections.forEach((s, i) => {
+  const id = "s" + (i + 1);
+  toc.insertAdjacentHTML("beforeend", `<a href="#${id}">${esc(s.title)}<small>${s.shots.length}</small></a>`);
+  main.insertAdjacentHTML("beforeend", `<section id="${id}"><h2>${esc(s.title)}</h2>${s.desc ? `<p class="desc">${esc(s.desc)}</p>` : ""}
+    <div class="grid">${s.shots.map(x => `<figure><button type="button" data-src="${esc(x.file)}" data-title="${esc(x.title)}">
+      <img src="${esc(x.file)}" alt="${esc(x.title)}" loading="lazy"></button>
+      <figcaption>${esc(x.title)}<small>${esc(x.name)}</small></figcaption></figure>`).join("")}</div></section>`);
+});
+main.addEventListener("click", e => {
+  const b = e.target.closest("button[data-src]");
+  if (!b) return;
+  zoom.querySelector("img").src = b.dataset.src;
+  zoom.querySelector("p").textContent = b.dataset.title;
+  zoom.showModal();
+});
+zoom.addEventListener("click", () => zoom.close());
+</script>
+</body>
+</html>
